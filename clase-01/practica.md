@@ -9,7 +9,7 @@
 
 ## 2. Superficie elegida
 - Elegí (chat o cowork): cowork
-- Por qué: es la herramienta que suelo usar diariamente pero en mi computadora personal, lo cual no tiene skills especificas respecto a qa.
+- Por qué: es la herramienta recientemente disponible en mi computadora personal.
 
 ## 3. Preguntas a Gemini
 | # | Pregunta | Respuesta (resumen) | ¿Acierto o error/invento? |

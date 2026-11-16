@@ -8,7 +8,7 @@
 - Navegador y fecha: Google Chrome, 15/11/2026
 
 ## 2. Superficie elegida
-- Elegí (chat o cowork): cowork
+- Elegí (chat o cowork): Claude Cowork
 - Por qué: es la herramienta recientemente disponible en mi computadora personal.
 
 ## 3. Preguntas a Gemini

@@ -2,7 +2,6 @@
 
 **Sitio:** https://minimoda-navy.vercel.app/registro
 
-> Así tiene que quedar tu entrega. Reemplazá cada `___tu respuesta aquí___` con lo tuyo.
 
 ## 1. Preparación
 - Navegador y fecha: Google Chrome, 15/11/2026

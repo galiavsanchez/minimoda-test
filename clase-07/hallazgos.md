@@ -22,7 +22,7 @@
 | 11 | El campo de email no tiene etiqueta: «Tu email» es un texto de ejemplo en gris que desaparece al escribir | 3.3.2 Etiquetas o instrucciones (A) | Narrador + revisión visual | No | — |
 | 12 | En 375 px, la tabla de talles es más ancha que la pantalla y obliga a desplazarse de costado | 1.4.10 Reflujo (AA) | Modo dispositivo 375 px | No | `v1-375.png`, `tabla-talles-375.png` |
 | 13 | Al 200 % de zoom, «Agregar al carrito» tapa el precio (se lee «$ 31.50») y «Comprar ahora» tapa el stock; el texto del banner superior se corta | 1.4.4 Cambio de tamaño del texto (AA) | Zoom 200 % | No | `zoom-200-banner.png`, `zoom-200-precio-tapado.png` |
-| 14 | En la versión 2 desapareció el botón «Agregar al carrito». Solo se había pedido el banner «Envío gratis» | Visual (regresión, no WCAG) | Comparé v1 y v2 en 375 px | No | `v1-375.png`, `v2-375-sin-agregar.png` |
+| 14 | En la versión 2 desapareció el botón «Agregar al carrito». Solo se había pedido el banner «Envío gratis» | Visual (regresión, no WCAG) | Comparé v1 y v2 en 375 px | No | `tabla-talles-375.png` (v1 con los dos botones), `v2-375-sin-agregar.png` |
 
 ## Resumen
 

@@ -3,7 +3,7 @@
 **Entorno:** [página de práctica de MiniModa](https://simonethg.github.io/minimoda-test/practicas/clase-08/kit/), dataset v1
 **Fecha:** 30 de noviembre de 2026
 **Defecto en Qase:** proyecto MiniModa › Defects › «MODA15 descuenta $525 de más en pedidos con envío de la versión 2.4.0 (16 pedidos)» · severidad Major
-**Capturas:** carpeta [`evidencias/`](evidencias/)
+**Capturas:** carpeta [`evidencias/`](evidencias/). El defecto en Qase, de arriba hacia abajo: `qase-defecto.png`, `qase-defecto2.png`, `qase-defecto3.png` y `qase-defecto4.png` (esta última muestra las 3 capturas adjuntas).
 
 ## 1. Síntoma
 

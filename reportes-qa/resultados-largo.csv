@@ -1,0 +1,33 @@
+caso_id,nombre,camino_critico,corrida,resultado
+CC-01,Ver el carrito con productos,sí,corrida 1,pasado
+CC-02,Aplicar un cupón válido,sí,corrida 1,fallado
+CC-03,Completar datos de envío,sí,corrida 1,pasado
+CC-04,Elegir medio de pago,sí,corrida 1,pasado
+CC-05,Confirmar el pedido,sí,corrida 1,fallado
+CC-06,Ver la confirmación de compra,sí,corrida 1,pasado
+OT-07,Cupón vencido,no,corrida 1,pasado
+OT-08,Cupón inexistente,no,corrida 1,pasado
+OT-09,Carrito vacío no inicia el checkout,no,corrida 1,pasado
+OT-10,Stock insuficiente al confirmar,no,corrida 1,pasado
+OT-11,Cambiar el talle en el carrito,no,corrida 1,pasado
+OT-12,Dirección de envío incompleta,no,corrida 1,pasado
+OT-13,Pago rechazado por la pasarela,no,corrida 1,pasado
+OT-14,Doble clic en Confirmar,no,corrida 1,pasado
+OT-15,El total incluye el costo de envío,no,corrida 1,pasado
+OT-16,Checkout como invitada,no,corrida 1,fallado
+CC-01,Ver el carrito con productos,sí,corrida 2,pasado
+CC-02,Aplicar un cupón válido,sí,corrida 2,fallado
+CC-03,Completar datos de envío,sí,corrida 2,pasado
+CC-04,Elegir medio de pago,sí,corrida 2,pasado
+CC-05,Confirmar el pedido,sí,corrida 2,fallado
+CC-06,Ver la confirmación de compra,sí,corrida 2,pasado
+OT-07,Cupón vencido,no,corrida 2,pasado
+OT-08,Cupón inexistente,no,corrida 2,pasado
+OT-09,Carrito vacío no inicia el checkout,no,corrida 2,pasado
+OT-10,Stock insuficiente al confirmar,no,corrida 2,fallado
+OT-11,Cambiar el talle en el carrito,no,corrida 2,pasado
+OT-12,Dirección de envío incompleta,no,corrida 2,pasado
+OT-13,Pago rechazado por la pasarela,no,corrida 2,pasado
+OT-14,Doble clic en Confirmar,no,corrida 2,pasado
+OT-15,El total incluye el costo de envío,no,corrida 2,pasado
+OT-16,Checkout como invitada,no,corrida 2,pasado

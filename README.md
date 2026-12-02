@@ -41,3 +41,7 @@ Acá no está el código de la tienda, solo lo que producís vos como tester.
 - **GitHub:** `clase-01/practica.md` en tu fork.
 - **Qase:** proyecto MiniModa.
 - **Telegram:** el link de tu repo.
+
+## Mis reportes
+
+- [Checkout MiniModa · Test Run 2](reportes-qa/) · Clase 9 · Métricas, KPIs y dashboards

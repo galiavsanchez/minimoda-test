@@ -1,0 +1,7 @@
+defecto_id,titulo,severidad,estado,casos
+DEF-01,El cupón válido MINI15 no aplica el 15 % de descuento,alta,abierto,CC-02
+DEF-02,"Al confirmar el pedido, el estado queda en «pendiente» y el total en $0",alta,abierto,CC-05
+DEF-03,No se muestra el mensaje de stock insuficiente,media,abierto,OT-10
+DEF-04,"En Safari, el costo de envío no se suma al total",media,abierto,OT-15
+DEF-05,"En el pie, «envío gratis apartir de $20.000» (falta espacio: «a partir»)",baja,abierto,
+DEF-06,El registro no enviaba el correo de bienvenida,alta,cerrado,

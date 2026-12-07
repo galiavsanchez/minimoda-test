@@ -1,0 +1,13 @@
+{
+  "id": "f188ce25-0508-46ba-9f6d-da67c2fc6f25",
+  "name": "local",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

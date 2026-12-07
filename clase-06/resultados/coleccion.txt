@@ -1,0 +1,140 @@
+﻿newman
+
+MiniModa API · Clase 6 · casos del contrato
+
+□ 00 · Preparación
+└ POST /reset
+  POST http://localhost:4000/reset [204 No Content, 265B, 62ms]
+  √  204 al reiniciar los datos
+
+□ C1 · negativo · cantidad 0
+└ Crear carrito (preparación)
+  POST http://localhost:4000/carritos [201 Created, 392B, 13ms]
+  √  201 y el carrito tiene id
+
+└ Agregar item con cantidad 0
+  POST http://localhost:4000/carritos/c-1/items [201 Created, 492B, 5ms]
+  1. C1 · 400 si la cantidad es 0
+  2. C1 · el error tiene el esquema Error
+
+□ C2 · negativo · email inválido
+└ Crear carrito (preparación)
+  POST http://localhost:4000/carritos [201 Created, 392B, 3ms]
+  √  201 y el carrito tiene id
+
+└ Agregar producto 4 x 1 (preparación)
+  POST http://localhost:4000/carritos/c-2/items [201 Created, 498B, 5ms]
+  √  201 al agregar el item
+
+└ Pedido con email ana@
+  POST http://localhost:4000/pedidos [500 Internal Server Error, 379B, 4ms]
+  3. C2 · 400 si el email no es válido
+  4. C2 · el error tiene el esquema Error
+
+□ C3 · valor límite · max inclusive
+└ Ver catálogo y tomar el precio de borde (preparación)
+  GET http://localhost:4000/productos?limite=50 [200 OK, 1.9kB, 3ms]
+  √  200 y productos es una lista
+
+└ Filtrar con max = precio exacto
+  GET http://localhost:4000/productos?max=5600 [200 OK, 381B, 3ms]
+  √  C3 · 200 al filtrar por max
+  5. C3 · el producto con precio igual a max aparece (max es inclusive)
+
+□ C4 · secuencia · crear y leer carrito
+└ Crear carrito (preparación)
+  POST http://localhost:4000/carritos [201 Created, 392B, 4ms]
+  √  201 y el carrito tiene id
+
+└ Agregar producto 4 x 2 (preparación)
+  POST http://localhost:4000/carritos/c-3/items [201 Created, 500B, 4ms]
+  √  201 al agregar el item
+
+└ Leer el carrito
+  GET http://localhost:4000/carritos/c-3 [200 OK, 495B, 3ms]
+  √  C4 · 200 al leer el carrito
+  √  C4 · el carrito tiene el producto 4 con cantidad 2
+  6. C4 · precioUnitario es un número (ItemCarrito.precioUnitario.type: number)
+
+□ C5 · idempotencia · misma clave
+└ Crear carrito (preparación)
+  POST http://localhost:4000/carritos [201 Created, 392B, 2ms]
+  √  201 y el carrito tiene id
+
+└ Agregar producto 3 x 1 (preparación)
+  POST http://localhost:4000/carritos/c-4/items [201 Created, 497B, 3ms]
+  √  201 al agregar el item
+
+└ Pedido con Idempotency-Key (1ª vez)
+  POST http://localhost:4000/pedidos [201 Created, 505B, 4ms]
+  √  C5 · 201 en el primer pedido
+
+└ Mismo pedido, misma clave (2ª vez)
+  POST http://localhost:4000/pedidos [201 Created, 532B, 3ms]
+  √  C5 · 201 en el reintento
+  √  C5 · devuelve el mismo pedido (mismo id)
+  √  C5 · encabezado Idempotent-Replayed: true
+
+□ C6 · formato de error · pagina=0
+└ Listar productos con pagina=0
+  GET http://localhost:4000/productos?pagina=0 [400 Bad Request, 448B, 3ms]
+  √  C6 · 400 si pagina es 0
+  √  C6 · el error cumple el esquema Error (codigo, mensaje, detalles)
+
+□ Búsqueda · q=remera
+└ Buscar remera
+  GET http://localhost:4000/productos/buscar?q=remera [200 OK, 621B, 48ms]
+  √  Búsqueda · estado 200
+  √  Búsqueda · productos es una lista
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               17 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               17 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               26 │                6 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1570ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 3.4kB (approx)                           │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 2ms, max: 62ms, s.d.: 16ms] │
+└───────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                                              [39m
+[90m    [39m[90m                [39m[90m                                                                                                     [39m
+ 1.  AssertionError  C1 · 400 si la cantidad es 0                                                                        
+                     expected response to have status code 400 but got 201                                               
+                     at assertion:0 in test-script                                                                       
+                     inside "C1 · negativo · cantidad 0 / Agregar item con cantidad 0"                                   
+[90m    [39m[90m                [39m[90m                                                                                                     [39m
+ 2.  AssertionError  C1 · el error tiene el esquema Error                                                                
+                     expected { id: 'c-1', estado: 'abierto', …(2) } to contain keys 'codigo', 'mensaje', and 'detalles' 
+                     at assertion:1 in test-script                                                                       
+                     inside "C1 · negativo · cantidad 0 / Agregar item con cantidad 0"                                   
+[90m    [39m[90m                [39m[90m                                                                                                     [39m
+ 3.  AssertionError  C2 · 400 si el email no es válido                                                                   
+                     expected response to have status code 400 but got 500                                               
+                     at assertion:0 in test-script                                                                       
+                     inside "C2 · negativo · email inválido / Pedido con email ana@"                                     
+[90m    [39m[90m                [39m[90m                                                                                                     [39m
+ 4.  AssertionError  C2 · el error tiene el esquema Error                                                                
+                     expected { mensaje: 'Error interno.' } to contain keys 'codigo', 'mensaje', and 'detalles'          
+                     at assertion:1 in test-script                                                                       
+                     inside "C2 · negativo · email inválido / Pedido con email ana@"                                     
+[90m    [39m[90m                [39m[90m                                                                                                     [39m
+ 5.  AssertionError  C3 · el producto con precio igual a max aparece (max es inclusive)                                  
+                     expected [] to include 3                                                                            
+                     at assertion:1 in test-script                                                                       
+                     inside "C3 · valor límite · max inclusive / Filtrar con max = precio exacto"                        
+[90m    [39m[90m                [39m[90m                                                                                                     [39m
+ 6.  AssertionError  C4 · precioUnitario es un número (ItemCarrito.precioUnitario.type: number)                          
+                     expected '9800' to be a number                                                                      
+                     at assertion:2 in test-script                                                                       
+                     inside "C4 · secuencia · crear y leer carrito / Leer el carrito"                                    

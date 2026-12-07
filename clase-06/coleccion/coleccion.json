@@ -1,0 +1,816 @@
+{
+  "info": {
+    "_postman_id": "c7fe207f-03da-47f3-a404-60c16a4df2ca",
+    "name": "MiniModa API · Clase 6 · casos del contrato",
+    "description": "6 casos (C1 a C6) más la búsqueda, con aserciones que citan el contrato http://localhost:4000/openapi.json. Correr siempre con el entorno «local» (baseUrl = http://localhost:4000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 · Preparación",
+      "description": "Vuelve la API local al estado inicial para que la corrida se pueda repetir (contrato: paths./reset.post).",
+      "item": [
+        {
+          "name": "POST /reset",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./reset.post.responses.204",
+                  "pm.test(\"204 al reiniciar los datos\", function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reset"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C1 · negativo · cantidad 0",
+      "description": "Agregar un item con cantidad 0. Esperado: 400 con esquema Error.",
+      "item": [
+        {
+          "name": "Crear carrito (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos.post.responses.201 · schemas.Carrito",
+                  "pm.test(\"201 y el carrito tiene id\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.id).to.be.a(\"string\");",
+                  "  pm.collectionVariables.set(\"carritoC1\", b.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar item con cantidad 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: schemas.NuevoItem.properties.cantidad.minimum = 1",
+                  "//           paths./carritos/{carritoId}/items.post.responses.400 (esquema Error)",
+                  "pm.test(\"C1 · 400 si la cantidad es 0\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"C1 · el error tiene el esquema Error\", function () {",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b, \"cuerpo\").to.be.an(\"object\");",
+                  "  pm.expect(b).to.include.all.keys(\"codigo\", \"mensaje\", \"detalles\");",
+                  "  pm.expect(b.codigo, \"codigo\").to.be.a(\"string\");",
+                  "  pm.expect(b.mensaje, \"mensaje\").to.be.a(\"string\");",
+                  "  pm.expect(b.detalles, \"detalles\").to.be.an(\"array\");",
+                  "  b.detalles.forEach(d => pm.expect(d, \"cada detalle\").to.be.a(\"string\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carritos/{{carritoC1}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos",
+                "{{carritoC1}}",
+                "items"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C2 · negativo · email inválido",
+      "description": "Confirmar un pedido con email «ana@». Esperado: 400 con esquema Error.",
+      "item": [
+        {
+          "name": "Crear carrito (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos.post.responses.201 · schemas.Carrito",
+                  "pm.test(\"201 y el carrito tiene id\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.id).to.be.a(\"string\");",
+                  "  pm.collectionVariables.set(\"carritoC2\", b.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar producto 4 x 1 (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos/{carritoId}/items.post.responses.201",
+                  "pm.test(\"201 al agregar el item\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carritos/{{carritoC2}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos",
+                "{{carritoC2}}",
+                "items"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pedido con email ana@",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: schemas.NuevoPedido.properties.email.format = email",
+                  "//           paths./pedidos.post.responses.400 («Cuerpo inválido (email, tarjeta, país o carrito vacío)»)",
+                  "pm.test(\"C2 · 400 si el email no es válido\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"C2 · el error tiene el esquema Error\", function () {",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b, \"cuerpo\").to.be.an(\"object\");",
+                  "  pm.expect(b).to.include.all.keys(\"codigo\", \"mensaje\", \"detalles\");",
+                  "  pm.expect(b.codigo, \"codigo\").to.be.a(\"string\");",
+                  "  pm.expect(b.mensaje, \"mensaje\").to.be.a(\"string\");",
+                  "  pm.expect(b.detalles, \"detalles\").to.be.an(\"array\");",
+                  "  b.detalles.forEach(d => pm.expect(d, \"cada detalle\").to.be.a(\"string\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carritoId\": \"{{carritoC2}}\",\n  \"email\": \"ana@\",\n  \"tarjeta\": \"4111111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C3 · valor límite · max inclusive",
+      "description": "max igual al precio exacto del producto más barato. Esperado: 200 y ese producto aparece.",
+      "item": [
+        {
+          "name": "Ver catálogo y tomar el precio de borde (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./productos.get.responses.200 · schemas.ListaProductos",
+                  "pm.test(\"200 y productos es una lista\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.productos).to.be.an(\"array\").that.is.not.empty;",
+                  "  // Se toma el producto más barato: su precio es el valor de borde para max",
+                  "  const masBarato = b.productos.reduce((a, p) => (p.precio < a.precio ? p : a));",
+                  "  pm.collectionVariables.set(\"precioBorde\", String(masBarato.precio));",
+                  "  pm.collectionVariables.set(\"productoBordeId\", String(masBarato.id));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?limite=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar con max = precio exacto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./productos.get.parameters[max].description",
+                  "//   «Precio máximo, inclusive: devuelve los productos con precio menor o igual a max»",
+                  "pm.test(\"C3 · 200 al filtrar por max\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"C3 · el producto con precio igual a max aparece (max es inclusive)\", function () {",
+                  "  const id = Number(pm.collectionVariables.get(\"productoBordeId\"));",
+                  "  const ids = pm.response.json().productos.map(p => p.id);",
+                  "  pm.expect(ids).to.include(id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?max={{precioBorde}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "max",
+                  "value": "{{precioBorde}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C4 · secuencia · crear y leer carrito",
+      "description": "Crear carrito, agregar producto 4 x 2 y leerlo. Esperado: 200 con el item y precioUnitario numérico.",
+      "item": [
+        {
+          "name": "Crear carrito (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos.post.responses.201 · schemas.Carrito",
+                  "pm.test(\"201 y el carrito tiene id\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.id).to.be.a(\"string\");",
+                  "  pm.collectionVariables.set(\"carritoC4\", b.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar producto 4 x 2 (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos/{carritoId}/items.post.responses.201",
+                  "pm.test(\"201 al agregar el item\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carritos/{{carritoC4}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos",
+                "{{carritoC4}}",
+                "items"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": 4,\n  \"cantidad\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Leer el carrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos/{carritoId}.get.responses.200 · schemas.Carrito · schemas.ItemCarrito",
+                  "pm.test(\"C4 · 200 al leer el carrito\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"C4 · el carrito tiene el producto 4 con cantidad 2\", function () {",
+                  "  const item = pm.response.json().items.find(i => i.productoId === 4);",
+                  "  pm.expect(item, \"item del producto 4\").to.exist;",
+                  "  pm.expect(item.cantidad).to.equal(2);",
+                  "});",
+                  "pm.test(\"C4 · precioUnitario es un número (ItemCarrito.precioUnitario.type: number)\", function () {",
+                  "  const item = pm.response.json().items.find(i => i.productoId === 4);",
+                  "  pm.expect(item.precioUnitario).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carritos/{{carritoC4}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos",
+                "{{carritoC4}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C5 · idempotencia · misma clave",
+      "description": "POST /pedidos dos veces con Idempotency-Key: clase6-001 y el mismo cuerpo. Esperado: el mismo pedido y Idempotent-Replayed: true.",
+      "item": [
+        {
+          "name": "Crear carrito (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos.post.responses.201 · schemas.Carrito",
+                  "pm.test(\"201 y el carrito tiene id\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.id).to.be.a(\"string\");",
+                  "  pm.collectionVariables.set(\"carritoC5\", b.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar producto 3 x 1 (preparación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./carritos/{carritoId}/items.post.responses.201",
+                  "pm.test(\"201 al agregar el item\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carritos/{{carritoC5}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carritos",
+                "{{carritoC5}}",
+                "items"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": 3,\n  \"cantidad\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pedido con Idempotency-Key (1ª vez)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./pedidos.post.responses.201 · schemas.Pedido",
+                  "pm.test(\"C5 · 201 en el primer pedido\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b).to.include.all.keys(\"id\", \"carritoId\", \"email\", \"pais\", \"subtotal\", \"envio\", \"total\", \"estado\", \"creado\");",
+                  "  pm.collectionVariables.set(\"pedidoC5\", b.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "clase6-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carritoId\": \"{{carritoC5}}\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mismo pedido, misma clave (2ª vez)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./pedidos.post.description",
+                  "//   «si llega otra vez la misma clave con el mismo cuerpo, devuelve el mismo pedido con el encabezado",
+                  "//    Idempotent-Replayed: true y no crea otro»",
+                  "// paths./pedidos.post.responses.201.headers.Idempotent-Replayed",
+                  "pm.test(\"C5 · 201 en el reintento\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"C5 · devuelve el mismo pedido (mismo id)\", function () {",
+                  "  pm.expect(pm.response.json().id).to.equal(pm.collectionVariables.get(\"pedidoC5\"));",
+                  "});",
+                  "pm.test(\"C5 · encabezado Idempotent-Replayed: true\", function () {",
+                  "  pm.expect(pm.response.headers.get(\"Idempotent-Replayed\")).to.equal(\"true\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "clase6-001"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carritoId\": \"{{carritoC5}}\",\n  \"email\": \"ana@ejemplo.com\",\n  \"tarjeta\": \"4111111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C6 · formato de error · pagina=0",
+      "description": "GET /productos?pagina=0. Esperado: 400 con codigo, mensaje y detalles.",
+      "item": [
+        {
+          "name": "Listar productos con pagina=0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./productos.get.parameters[pagina].schema.minimum = 1",
+                  "//           paths./productos.get.responses.400 · components.schemas.Error",
+                  "pm.test(\"C6 · 400 si pagina es 0\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"C6 · el error cumple el esquema Error (codigo, mensaje, detalles)\", function () {",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b, \"cuerpo\").to.be.an(\"object\");",
+                  "  pm.expect(b).to.include.all.keys(\"codigo\", \"mensaje\", \"detalles\");",
+                  "  pm.expect(b.codigo, \"codigo\").to.be.a(\"string\");",
+                  "  pm.expect(b.mensaje, \"mensaje\").to.be.a(\"string\");",
+                  "  pm.expect(b.detalles, \"detalles\").to.be.an(\"array\");",
+                  "  b.detalles.forEach(d => pm.expect(d, \"cada detalle\").to.be.a(\"string\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?pagina=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Búsqueda · q=remera",
+      "description": "El endpoint que se carga con k6 en el paso 6.",
+      "item": [
+        {
+          "name": "Buscar remera",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Contrato: paths./productos/buscar.get.responses.200 · schemas.ResultadoBusqueda",
+                  "pm.test(\"Búsqueda · estado 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Búsqueda · productos es una lista\", function () {",
+                  "  pm.expect(pm.response.json().productos).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/buscar?q=remera",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "buscar"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "remera"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "carritoC1",
+      "value": ""
+    },
+    {
+      "key": "carritoC2",
+      "value": ""
+    },
+    {
+      "key": "carritoC4",
+      "value": ""
+    },
+    {
+      "key": "carritoC5",
+      "value": ""
+    },
+    {
+      "key": "precioBorde",
+      "value": ""
+    },
+    {
+      "key": "productoBordeId",
+      "value": ""
+    },
+    {
+      "key": "pedidoC5",
+      "value": ""
+    }
+  ]
+}
